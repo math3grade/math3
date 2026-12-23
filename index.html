@@ -1,3 +1,65 @@
+
+신규
+새 채팅
+라이브러리
+이미지
+예약
+맞춤설정
+
+더보기
+새 노트북
+Quadratic Functions in Motion and History
+Quadratic Curvatures of Coasters and Combs
+Mathematics on a School Trip: Curves in Time and Space
+모든 노트북
+초등 3학년 수학 연습문제
+맞춤법 교정 요청
+치이카와 크리스마스 도안
+수능 단어장 제작
+초등 3학년 글짓기 예시 작성
+한 단계씩 vs 한 단계식
+3학년의 졸업 공연 제안
+우쿨렐레 튜닝 방법
+풍물놀이 문장 다듬기
+캔바 공동작업 작성자 확인
+개인정보 보안 초성퀴즈
+숫자 목록 검증
+정답 확인 및 수정
+평어 문서 수정 요청
+웹페이지 접근 불가
+독해 문제지 생성
+무료 파일 압축 사이트
+파력발전 캔바 AI 프롬프트 추천
+파력발전 웹 프로그램 제작
+신재생 에너지 캔바 수행평가 자료 제작
+동화작가 만남 생기부 예문 분류
+문제 및 정답 오류 검토 결과
+학습지 형식 변경하기
+풀꽃 이야기 독해 문제 제작
+누워 있는 동영상 회전 및 편집 방법
+논산 지역 풍물놀이 특징 정리
+가을 동시 25편 이미지 생성
+초등학생 제자 감동 답글 수정
+초등 합창 축제 가정통신문 다듬기
+초등 스포츠스태킹 대회 순위 앱
+스포츠 스태킹 코드 개선 및 보완
+8단원 핵심 단어·문장 학습지 제작
+초등 영어 말하기 테스트 앱 만들기
+과학 3학년 연수 목표 작성
+독해 문제 생성 거절
+새로운 에이전트를 사용해 보세요
+
+
+
+
+
+
+
+채팅
+
+태스크
+
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -147,7 +209,7 @@
     <header class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-xl md:text-2xl font-black text-slate-900">초등학교 3학년 수학 연산 연습</h1>
-        <p class="text-xs md:text-sm text-slate-500">단원별 30문제 · 이름 가운데 마스킹 보호 · 관리자 모드 지원</p>
+        <p class="text-xs md:text-sm text-slate-500">단원별 30문제 · 자동 채점 · 이름 가운데 마스킹 보호 · 관리자 모드 지원</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="studentBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 font-bold text-sm border border-blue-200"></span>
@@ -196,7 +258,7 @@
       <div id="questionNav" class="flex-1 flex items-center gap-1.5 overflow-x-auto hide-scrollbar py-1 px-1"></div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="toggleInputModeBtn" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold text-xs transition">
-          ✏️ 펜 필기
+          ⌨️ 키보드 입력
         </button>
         <div class="px-3 py-1.5 rounded-full bg-slate-900 text-white font-mono font-bold text-sm" id="timerDisplay">00:00</div>
       </div>
@@ -211,17 +273,11 @@
           </div>
           <div id="questionPrompt" class="text-2xl md:text-4xl font-black text-slate-900 mb-6 flex flex-wrap items-center gap-3 leading-relaxed"></div>
           <div id="answerArea" class="mb-4"></div>
-          <div id="gradeResultBox" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
-            <div class="text-sm font-bold text-slate-500 mb-1">정답 확인</div>
-            <div id="correctAnswerText" class="text-xl md:text-2xl font-black text-emerald-700 mb-3"></div>
-            <div id="selfGradeBtns" class="flex items-center gap-3">
-              <button id="markCorrectBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow transition">
-                ⭕ 맞았어요
-              </button>
-              <button id="markWrongBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow transition">
-                ❌ 틀렸어요
-              </button>
-            </div>
+
+          <div id="gradeResultBox" class="hidden mt-4 p-4 rounded-2xl border-2">
+            <div id="gradeBadgeText" class="text-lg font-black mb-1"></div>
+            <div id="correctAnswerText" class="text-base md:text-lg font-bold text-slate-700"></div>
+            <p id="penHintText" class="text-xs text-slate-500 mt-2 hidden">펜 필기 모드에서는 자동 채점이 어려워 위 <strong>⌨️ 키보드 입력</strong>으로 전환해 답을 적으면 자동으로 채점됩니다.</p>
           </div>
         </div>
 
@@ -231,7 +287,7 @@
           </button>
           <div class="flex items-center gap-2">
             <button id="gradeBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow transition">
-              채점하기
+              자동 채점
             </button>
             <button id="clearAnsBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
               지우기
@@ -266,7 +322,7 @@
   <div id="finishModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 text-center border border-slate-100">
       <div class="text-5xl mb-3">🎉</div>
-      <h2 class="text-2xl font-black text-slate-900 mb-1">30문제 완료!</h2>
+      <h2 class="text-2xl font-black text-slate-900 mb-1">30문제 자동 채점 완료!</h2>
       <p id="finishStudentInfo" class="text-sm font-bold text-slate-500 mb-5"></p>
       <div class="grid grid-cols-2 gap-3 mb-6">
         <div class="rounded-2xl bg-blue-50 border border-blue-100 p-4">
@@ -309,7 +365,8 @@
     let rankUnit = 'multiplication';
     let adminUnit = 'multiplication';
     let rankFilter = 'all';
-    let inputMode = 'pen';
+    // 자동 채점이 바로 동작하도록 기본 입력 모드를 키보드로 설정 (상단 버튼으로 펜 필기 전환 가능)
+    let inputMode = 'keyboard';
     let isAdminUnlocked = false;
     let questions = [];
     let currentIdx = 0;
@@ -332,6 +389,7 @@
       const sec = s % 60;
       return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
     };
+    const normNum = (v) => String(v ?? '').replace(/,/g, '').replace(/\s+/g, '').trim();
 
     // 이름 가운데 글자 마스킹 (예: 김연산 -> 김*산, 홍길 -> 홍*, 이도 -> 이*)
     function maskName(name) {
@@ -453,7 +511,7 @@
       });
     }
 
-    // --- 문제 생성기 ---
+    // --- 문제 생성기 (정답 데이터 포함) ---
     function generateQuestions(unitId) {
       const qs = [];
       if (unitId === 'multiplication') {
@@ -462,30 +520,30 @@
           if (t === 0) {
             const a = randInt(1, 3) * 100 + randInt(1, 3) * 10 + randInt(1, 3);
             const b = randInt(2, 3);
-            qs.push({ lesson: '[2차시] 올림 없음', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[2차시] 올림 없음', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 1) {
             const a = randInt(1, 2) * 100 + randInt(1, 2) * 10 + randInt(4, 9);
             const b = randInt(3, 4);
-            qs.push({ lesson: '[3차시] 올림 한 번', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[3차시] 올림 한 번', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 2) {
             const a = randInt(134, 489);
             const b = randInt(4, 8);
-            qs.push({ lesson: '[4차시] 올림 여러 번', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[4차시] 올림 여러 번', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 3) {
             const a = randInt(2, 9), b = randInt(2, 9) * 10;
-            qs.push({ lesson: '[5차시] (한 자리 수)×(몇십)', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[5차시] (한 자리 수)×(몇십)', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 4) {
             const a = randInt(12, 49), b = randInt(1, 5) * 10;
-            qs.push({ lesson: '[5차시] (두 자리 수)×(몇십)', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[5차시] (두 자리 수)×(몇십)', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 5) {
             const a = randInt(2, 9), b = randInt(12, 49);
-            qs.push({ lesson: '[6차시] (한 자리 수)×(몇십몇)', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[6차시] (한 자리 수)×(몇십몇)', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else if (t === 6) {
             const a = randInt(11, 23), b = randInt(12, 32);
-            qs.push({ lesson: '[7차시] (두 자리)×(두 자리)', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[7차시] (두 자리)×(두 자리)', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           } else {
             const a = randInt(24, 68), b = randInt(15, 49);
-            qs.push({ lesson: '[8차시] 올림 여러 번', kind: 'digits4', expr: `${a} × ${b} =`, answerText: `${a * b}` });
+            qs.push({ lesson: '[8차시] 올림 여러 번', kind: 'digits4', expr: `${a} × ${b} =`, expected: { main: a * b }, answerText: `${a * b}` });
           }
         }
       } else if (unitId === 'division') {
@@ -493,41 +551,41 @@
           const t = i % 9;
           if (t === 0) {
             const d = randInt(2, 4), q = randInt(1, Math.floor(9 / d)) * 10;
-            qs.push({ lesson: '[2차시] (몇십)÷(몇) 내림 없음', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, answerText: `몫 ${q} (나머지 0)`, hasRem: false });
+            qs.push({ lesson: '[2차시] (몇십)÷(몇) 내림 없음', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, expected: { q }, hasRem: false, answerText: `몫 ${q} (나머지 0)` });
           } else if (t === 1) {
             const d = randInt(2, 4), a = (randInt(1, Math.floor(9 / d)) * 10 + randInt(1, Math.floor(9 / d))) * d;
-            qs.push({ lesson: '[3차시] (몇십몇)÷(몇) 내림 없음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, answerText: `몫 ${a / d} (나머지 0)`, hasRem: false });
+            qs.push({ lesson: '[3차시] (몇십몇)÷(몇) 내림 없음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, expected: { q: a / d }, hasRem: false, answerText: `몫 ${a / d} (나머지 0)` });
           } else if (t === 2) {
             const d = randInt(2, 5), a = [30, 50, 70, 90].find(v => v % d === 0) || 60;
-            qs.push({ lesson: '[4차시] (몇십)÷(몇) 내림 있음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, answerText: `몫 ${a / d}`, hasRem: false });
+            qs.push({ lesson: '[4차시] (몇십)÷(몇) 내림 있음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, expected: { q: a / d }, hasRem: false, answerText: `몫 ${a / d}` });
           } else if (t === 3) {
             const d = randInt(2, 5), q = randInt(12, 29);
-            qs.push({ lesson: '[5차시] (몇십몇)÷(몇) 내림 있음', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, answerText: `몫 ${q}`, hasRem: false });
+            qs.push({ lesson: '[5차시] (몇십몇)÷(몇) 내림 있음', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, expected: { q }, hasRem: false, answerText: `몫 ${q}` });
           } else if (t === 4) {
-            const d = randInt(2, 4), a = randInt(25, 89);
-            qs.push({ lesson: '[6차시] 나머지 있는 나눗셈', kind: 'div_qr', expr: `${a} ÷ ${d} =`, answerText: `몫 ${Math.floor(a / d)}, 나머지 ${a % d}`, hasRem: true });
+            const d = randInt(2, 4), a = randInt(25, 89), q = Math.floor(a / d), r = a % d;
+            qs.push({ lesson: '[6차시] 나머지 있는 나눗셈', kind: 'div_qr', expr: `${a} ÷ ${d} =`, expected: { q, r }, hasRem: true, answerText: `몫 ${q}, 나머지 ${r}` });
           } else if (t === 5) {
-            const d = randInt(3, 8), a = randInt(35, 97);
-            qs.push({ lesson: '[7차시] 나머지·내림 있음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, answerText: `몫 ${Math.floor(a / d)}, 나머지 ${a % d}`, hasRem: true });
+            const d = randInt(3, 8), a = randInt(35, 97), q = Math.floor(a / d), r = a % d;
+            qs.push({ lesson: '[7차시] 나머지·내림 있음', kind: 'div_qr', expr: `${a} ÷ ${d} =`, expected: { q, r }, hasRem: true, answerText: `몫 ${q}, 나머지 ${r}` });
           } else if (t === 6) {
             const d = randInt(3, 7), q = randInt(11, 24), r = randInt(1, d - 1), a = d * q + r;
-            qs.push({ lesson: '[8차시] 검산식 빈칸 채우기', kind: 'check_div', expr: `${a} ÷ ${d}`, d, a, q, r, answerText: `${d} × ${q} + ${r} = ${a}` });
+            qs.push({ lesson: '[8차시] 검산식 빈칸 채우기', kind: 'check_div', expr: `${a} ÷ ${d}`, d, a, q, r, expected: { q, r }, answerText: `${d} × ${q} + ${r} = ${a}` });
           } else if (t === 7) {
             const d = randInt(2, 6), q = randInt(112, Math.floor(950 / d));
-            qs.push({ lesson: '[9차시] (세 자리 수)÷(한 자리 수)', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, answerText: `몫 ${q}`, hasRem: false });
+            qs.push({ lesson: '[9차시] (세 자리 수)÷(한 자리 수)', kind: 'div_qr', expr: `${d * q} ÷ ${d} =`, expected: { q }, hasRem: false, answerText: `몫 ${q}` });
           } else {
-            const d = randInt(3, 8), a = randInt(150, 680);
-            qs.push({ lesson: '[10차시] 나머지 있는 세 자리 수', kind: 'div_qr', expr: `${a} ÷ ${d} =`, answerText: `몫 ${Math.floor(a / d)}, 나머지 ${a % d}`, hasRem: true });
+            const d = randInt(3, 8), a = randInt(150, 680), q = Math.floor(a / d), r = a % d;
+            qs.push({ lesson: '[10차시] 나머지 있는 세 자리 수', kind: 'div_qr', expr: `${a} ÷ ${d} =`, expected: { q, r }, hasRem: true, answerText: `몫 ${q}, 나머지 ${r}` });
           }
         }
       } else if (unitId === 'fraction') {
         for (let i = 0; i < 10; i++) {
           const den = randInt(2, 9), w = randInt(1, 5), num = randInt(1, den - 1), imp = w * den + num;
-          qs.push({ lesson: '[6차시] 가분수 → 대분수', kind: 'imp_to_mix', den, imp, w, num, answerText: `${w}과 ${num}/${den}` });
+          qs.push({ lesson: '[6차시] 가분수 → 대분수', kind: 'imp_to_mix', den, imp, w, num, expected: { w, n: num }, answerText: `${w}과 ${num}/${den}` });
         }
         for (let i = 0; i < 10; i++) {
           const den = randInt(2, 9), w = randInt(1, 5), num = randInt(1, den - 1), imp = w * den + num;
-          qs.push({ lesson: '[6차시] 대분수 → 가분수', kind: 'mix_to_imp', den, imp, w, num, answerText: `${imp}/${den}` });
+          qs.push({ lesson: '[6차시] 대분수 → 가분수', kind: 'mix_to_imp', den, imp, w, num, expected: { n: imp }, answerText: `${imp}/${den}` });
         }
         for (let i = 0; i < 10; i++) {
           const den = randInt(3, 9), w = randInt(1, 4), n = randInt(1, den - 1), baseImp = w * den + n;
@@ -535,45 +593,69 @@
           const otherImp = mode === 0 ? baseImp + randInt(1, den + 1) : mode === 1 ? Math.max(den + 1, baseImp - randInt(1, den)) : baseImp;
           const leftIsMixed = Math.random() < 0.5;
           const ans = leftIsMixed ? (baseImp > otherImp ? '>' : baseImp < otherImp ? '<' : '=') : (otherImp > baseImp ? '>' : otherImp < baseImp ? '<' : '=');
-          qs.push({ lesson: '[7차시] 대분수·가분수 크기 비교', kind: 'frac_cmp', den, w, num: n, imp: otherImp, leftIsMixed, answerText: ans });
+          qs.push({ lesson: '[7차시] 대분수·가분수 크기 비교', kind: 'frac_cmp', den, w, num: n, imp: otherImp, leftIsMixed, expected: { cmp: ans }, answerText: ans });
         }
       } else {
         for (let i = 0; i < TOTAL_Q; i++) {
           const t = i % 10;
           if (t === 0) {
             const L = randInt(1, 8), mL = randInt(1, 9) * 100;
-            qs.push({ lesson: '[3차시] 들이 단위 환산', kind: 'unit_1', expr: `${L} L ${mL} mL =`, unit: 'mL', answerText: `${L * 1000 + mL} mL` });
+            qs.push({ lesson: '[3차시] 들이 단위 환산', kind: 'unit_1', expr: `${L} L ${mL} mL =`, unit: 'mL', expected: { u1: L * 1000 + mL }, answerText: `${L * 1000 + mL} mL` });
           } else if (t === 1) {
             const L = randInt(1, 7), mL = randInt(1, 9) * 100;
-            qs.push({ lesson: '[3차시] 들이 단위 환산', kind: 'unit_2', expr: `${L * 1000 + mL} mL =`, u1: 'L', u2: 'mL', answerText: `${L} L ${mL} mL` });
+            qs.push({ lesson: '[3차시] 들이 단위 환산', kind: 'unit_2', expr: `${L * 1000 + mL} mL =`, u1: 'L', u2: 'mL', expected: { u1: L, u2: mL }, answerText: `${L} L ${mL} mL` });
           } else if (t === 2) {
             const L1 = randInt(1, 4), m1 = randInt(5, 9) * 100, L2 = randInt(1, 4), m2 = randInt(5, 9) * 100, total = (L1 + L2) * 1000 + m1 + m2;
-            qs.push({ lesson: '[5차시] 들이 덧셈 (받아올림)', kind: 'unit_2', expr: `${L1} L ${m1} mL + ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', answerText: `${Math.floor(total / 1000)} L ${total % 1000} mL` });
+            qs.push({ lesson: '[5차시] 들이 덧셈 (받아올림)', kind: 'unit_2', expr: `${L1} L ${m1} mL + ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', expected: { u1: Math.floor(total / 1000), u2: total % 1000 }, answerText: `${Math.floor(total / 1000)} L ${total % 1000} mL` });
           } else if (t === 3) {
             const L1 = randInt(4, 9), m1 = randInt(1, 4) * 100, L2 = randInt(1, L1 - 2), m2 = randInt(5, 9) * 100, diff = (L1 * 1000 + m1) - (L2 * 1000 + m2);
-            qs.push({ lesson: '[5차시] 들이 뺄셈 (받아내림)', kind: 'unit_2', expr: `${L1} L ${m1} mL - ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', answerText: `${Math.floor(diff / 1000)} L ${diff % 1000} mL` });
+            qs.push({ lesson: '[5차시] 들이 뺄셈 (받아내림)', kind: 'unit_2', expr: `${L1} L ${m1} mL - ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', expected: { u1: Math.floor(diff / 1000), u2: diff % 1000 }, answerText: `${Math.floor(diff / 1000)} L ${diff % 1000} mL` });
           } else if (t === 4) {
             const L1 = randInt(1, 3), m1 = randInt(1, 4) * 100, L2 = randInt(1, 3), m2 = randInt(1, 4) * 100;
-            qs.push({ lesson: '[5차시] 들이 덧셈', kind: 'unit_2', expr: `${L1} L ${m1} mL + ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', answerText: `${L1 + L2} L ${m1 + m2} mL` });
+            qs.push({ lesson: '[5차시] 들이 덧셈', kind: 'unit_2', expr: `${L1} L ${m1} mL + ${L2} L ${m2} mL =`, u1: 'L', u2: 'mL', expected: { u1: L1 + L2, u2: m1 + m2 }, answerText: `${L1 + L2} L ${m1 + m2} mL` });
           } else if (t === 5) {
             const k = randInt(1, 8), g = randInt(1, 9) * 100;
-            qs.push({ lesson: '[7차시] 무게 단위 환산', kind: 'unit_1', expr: `${k} kg ${g} g =`, unit: 'g', answerText: `${k * 1000 + g} g` });
+            qs.push({ lesson: '[7차시] 무게 단위 환산', kind: 'unit_1', expr: `${k} kg ${g} g =`, unit: 'g', expected: { u1: k * 1000 + g }, answerText: `${k * 1000 + g} g` });
           } else if (t === 6) {
             const k = randInt(1, 8), g = randInt(1, 9) * 100;
-            qs.push({ lesson: '[7차시] 무게 단위 환산', kind: 'unit_2', expr: `${k * 1000 + g} g =`, u1: 'kg', u2: 'g', answerText: `${k} kg ${g} g` });
+            qs.push({ lesson: '[7차시] 무게 단위 환산', kind: 'unit_2', expr: `${k * 1000 + g} g =`, u1: 'kg', u2: 'g', expected: { u1: k, u2: g }, answerText: `${k} kg ${g} g` });
           } else if (t === 7) {
             const tn = randInt(1, 5);
-            qs.push({ lesson: '[7차시] t과 kg의 관계', kind: 'unit_1', expr: `${tn} t =`, unit: 'kg', answerText: `${tn * 1000} kg` });
+            qs.push({ lesson: '[7차시] t과 kg의 관계', kind: 'unit_1', expr: `${tn} t =`, unit: 'kg', expected: { u1: tn * 1000 }, answerText: `${tn * 1000} kg` });
           } else if (t === 8) {
             const k1 = randInt(1, 4), g1 = randInt(5, 9) * 100, k2 = randInt(1, 4), g2 = randInt(5, 9) * 100, total = (k1 + k2) * 1000 + g1 + g2;
-            qs.push({ lesson: '[9차시] 무게 덧셈 (받아올림)', kind: 'unit_2', expr: `${k1} kg ${g1} g + ${k2} kg ${g2} g =`, u1: 'kg', u2: 'g', answerText: `${Math.floor(total / 1000)} kg ${total % 1000} g` });
+            qs.push({ lesson: '[9차시] 무게 덧셈 (받아올림)', kind: 'unit_2', expr: `${k1} kg ${g1} g + ${k2} kg ${g2} g =`, u1: 'kg', u2: 'g', expected: { u1: Math.floor(total / 1000), u2: total % 1000 }, answerText: `${Math.floor(total / 1000)} kg ${total % 1000} g` });
           } else {
             const k1 = randInt(4, 9), g1 = randInt(1, 4) * 100, k2 = randInt(1, k1 - 2), g2 = randInt(5, 9) * 100, diff = (k1 * 1000 + g1) - (k2 * 1000 + g2);
-            qs.push({ lesson: '[9차시] 무게 뺄셈 (받아내림)', kind: 'unit_2', expr: `${k1} kg ${g1} g - ${k2} kg ${g2} g =`, u1: 'kg', u2: 'g', answerText: `${Math.floor(diff / 1000)} kg ${diff % 1000} g` });
+            qs.push({ lesson: '[9차시] 무게 뺄셈 (받아내림)', kind: 'unit_2', expr: `${k1} kg ${g1} g - ${k2} kg ${g2} g =`, u1: 'kg', u2: 'g', expected: { u1: Math.floor(diff / 1000), u2: diff % 1000 }, answerText: `${Math.floor(diff / 1000)} kg ${diff % 1000} g` });
           }
         }
       }
       return shuffle(qs);
+    }
+
+    function evaluateQuestion(idx) {
+      const q = questions[idx];
+      const ans = answers[idx];
+      if (!q || !ans) return null;
+      const texts = ans.texts || {};
+      const entries = Object.entries(q.expected);
+      const anyTyped = entries.some(([k]) => normNum(texts[k]) !== '');
+      if (!anyTyped) return null;
+      const allMatch = entries.every(([k, exp]) => normNum(texts[k]) === String(exp));
+      return allMatch ? 'correct' : 'wrong';
+    }
+
+    function autoGradeAll() {
+      let score = 0;
+      for (let i = 0; i < TOTAL_Q; i++) {
+        if (!answers[i]) answers[i] = { drawings: {}, texts: {}, scratch: null, status: null, graded: false };
+        const res = evaluateQuestion(i);
+        answers[i].status = res === 'correct' ? 'correct' : 'wrong';
+        answers[i].graded = true;
+        if (answers[i].status === 'correct') score++;
+      }
+      return score;
     }
 
     function bindCanvas(canvas, key, isScratch = false) {
@@ -648,6 +730,35 @@
         class="bg-white border-2 border-blue-300 focus:border-blue-600 focus:outline-none rounded-xl text-center text-2xl font-black text-slate-900 ${cls}" />`;
     }
 
+    function updateCurrentGradeBox() {
+      const q = questions[currentIdx];
+      const ans = answers[currentIdx] || (answers[currentIdx] = { drawings: {}, texts: {}, scratch: null, status: null, graded: false });
+      const box = document.getElementById('gradeResultBox');
+      const badgeEl = document.getElementById('gradeBadgeText');
+      const ansEl = document.getElementById('correctAnswerText');
+      const penHint = document.getElementById('penHintText');
+
+      if (!ans.graded) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const evalRes = evaluateQuestion(currentIdx);
+      if (evalRes === 'correct') {
+        box.className = 'mt-4 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-200';
+        badgeEl.className = 'text-lg font-black mb-1 text-emerald-700';
+        badgeEl.textContent = '⭕ 정답입니다! (자동 채점)';
+        ansEl.textContent = `정답: ${q.answerText}`;
+        penHint.classList.add('hidden');
+      } else {
+        box.className = 'mt-4 p-4 rounded-2xl border-2 bg-rose-50 border-rose-200';
+        badgeEl.className = 'text-lg font-black mb-1 text-rose-700';
+        badgeEl.textContent = inputMode === 'pen' && Object.keys(ans.texts || {}).length === 0 ? '📝 펜 필기 상태 (자동 채점 미확인)' : '❌ 오답입니다. (자동 채점)';
+        ansEl.textContent = `정답: ${q.answerText}`;
+        penHint.classList.toggle('hidden', inputMode !== 'pen');
+      }
+    }
+
     function renderQuestion() {
       const q = questions[currentIdx];
       const ans = answers[currentIdx] || (answers[currentIdx] = { drawings: {}, texts: {}, scratch: null, status: null, graded: false });
@@ -660,37 +771,37 @@
 
       if (q.kind === 'digits4') {
         promptEl.innerHTML = q.expr;
-        areaEl.innerHTML = makeAnsBox('main', 'w-full max-w-md h-28',
-          `<div class="digit-guide absolute inset-0"><div>천</div><div>백</div><div>십</div><div>일</div></div>`, '정답 입력');
+        areaEl.innerHTML = makeAnsBox('main', 'w-full max-w-md h-20',
+          inputMode === 'pen' ? `<div class="digit-guide absolute inset-0"><div>천</div><div>백</div><div>십</div><div>일</div></div>` : '', '정답 입력');
       } else if (q.kind === 'div_qr') {
         promptEl.innerHTML = q.expr;
         areaEl.innerHTML = `<div class="flex flex-wrap items-center gap-4">
-          <div class="flex items-center gap-2"><span class="text-lg font-black text-slate-600">몫</span>${makeAnsBox('q', 'w-28 h-20', '', '몫')}</div>
-          ${q.hasRem ? `<div class="flex items-center gap-2"><span class="text-lg font-black text-slate-600">나머지</span>${makeAnsBox('r', 'w-28 h-20', '', '나머지')}</div>` : ''}
+          <div class="flex items-center gap-2"><span class="text-lg font-black text-slate-600">몫</span>${makeAnsBox('q', 'w-28 h-16', '', '몫')}</div>
+          ${q.hasRem ? `<div class="flex items-center gap-2"><span class="text-lg font-black text-slate-600">나머지</span>${makeAnsBox('r', 'w-28 h-16', '', '나머지')}</div>` : ''}
         </div>`;
       } else if (q.kind === 'check_div') {
         promptEl.innerHTML = `${q.expr} 검산식을 완성하세요`;
         areaEl.innerHTML = `<div class="flex flex-wrap items-center gap-2 text-2xl font-black">
-          <span>${q.d} ×</span>${makeAnsBox('q', 'w-24 h-20', '', '몫')}
-          <span>+</span>${makeAnsBox('r', 'w-20 h-20', '', '나머지')}
+          <span>${q.d} ×</span>${makeAnsBox('q', 'w-24 h-16', '', '몫')}
+          <span>+</span>${makeAnsBox('r', 'w-20 h-16', '', '나머지')}
           <span>= ${q.a}</span>
         </div>`;
       } else if (q.kind === 'imp_to_mix') {
         promptEl.innerHTML = `${fracHtml(q.imp, q.den)} =`;
         areaEl.innerHTML = `<div class="flex items-center gap-3">
-          ${makeAnsBox('w', 'w-20 h-24', '', '자연수')}
+          ${makeAnsBox('w', 'w-20 h-20', '', '자연수')}
           <div class="flex flex-col items-center gap-1.5">
-            ${makeAnsBox('n', 'w-20 h-16', '', '분자')}
+            ${makeAnsBox('n', 'w-20 h-14', '', '분자')}
             <div class="w-20 h-1 bg-slate-800 rounded"></div>
-            <div class="w-20 h-12 flex items-center justify-center text-3xl font-black">${q.den}</div>
+            <div class="w-20 h-10 flex items-center justify-center text-3xl font-black">${q.den}</div>
           </div>
         </div>`;
       } else if (q.kind === 'mix_to_imp') {
         promptEl.innerHTML = `${mixHtml(q.w, q.num, q.den)} =`;
         areaEl.innerHTML = `<div class="flex flex-col items-center gap-1.5 w-24">
-          ${makeAnsBox('n', 'w-24 h-16', '', '분자')}
+          ${makeAnsBox('n', 'w-24 h-14', '', '분자')}
           <div class="w-24 h-1 bg-slate-800 rounded"></div>
-          <div class="w-24 h-12 flex items-center justify-center text-3xl font-black">${q.den}</div>
+          <div class="w-24 h-10 flex items-center justify-center text-3xl font-black">${q.den}</div>
         </div>`;
       } else if (q.kind === 'frac_cmp') {
         const left = q.leftIsMixed ? mixHtml(q.w, q.num, q.den) : fracHtml(q.imp, q.den);
@@ -716,12 +827,12 @@
         }
       } else if (q.kind === 'unit_1') {
         promptEl.innerHTML = q.expr;
-        areaEl.innerHTML = `<div class="flex items-center gap-3">${makeAnsBox('u1', 'w-44 h-20', '', '정답')}<span class="text-2xl font-black text-slate-700">${q.unit}</span></div>`;
+        areaEl.innerHTML = `<div class="flex items-center gap-3">${makeAnsBox('u1', 'w-44 h-16', '', '정답')}<span class="text-2xl font-black text-slate-700">${q.unit}</span></div>`;
       } else {
         promptEl.innerHTML = q.expr;
         areaEl.innerHTML = `<div class="flex flex-wrap items-center gap-3">
-          ${makeAnsBox('u1', 'w-28 h-20', '', q.u1)}<span class="text-2xl font-black text-slate-700">${q.u1}</span>
-          ${makeAnsBox('u2', 'w-32 h-20', '', q.u2)}<span class="text-2xl font-black text-slate-700">${q.u2}</span>
+          ${makeAnsBox('u1', 'w-28 h-16', '', q.u1)}<span class="text-2xl font-black text-slate-700">${q.u1}</span>
+          ${makeAnsBox('u2', 'w-32 h-16', '', q.u2)}<span class="text-2xl font-black text-slate-700">${q.u2}</span>
         </div>`;
       }
 
@@ -731,22 +842,36 @@
       }, 0);
 
       areaEl.querySelectorAll('input[data-txt-key]').forEach(inp => {
-        inp.addEventListener('input', () => { ans.texts[inp.dataset.txtKey] = inp.value; renderNav(); });
+        inp.addEventListener('input', () => {
+          ans.texts[inp.dataset.txtKey] = inp.value;
+          const res = evaluateQuestion(currentIdx);
+          if (res) {
+            ans.status = res;
+            ans.graded = true;
+          } else {
+            ans.status = null;
+            ans.graded = false;
+          }
+          updateCurrentGradeBox();
+          renderNav();
+        });
       });
       areaEl.querySelectorAll('button[data-cmp-btn]').forEach(btn => {
-        btn.addEventListener('click', () => { ans.texts['cmp'] = btn.dataset.cmpBtn; renderQuestion(); renderNav(); });
+        btn.addEventListener('click', () => {
+          ans.texts['cmp'] = btn.dataset.cmpBtn;
+          const res = evaluateQuestion(currentIdx);
+          if (res) {
+            ans.status = res;
+            ans.graded = true;
+          }
+          renderQuestion();
+          renderNav();
+        });
       });
 
-      const box = document.getElementById('gradeResultBox');
-      if (ans.graded) {
-        box.classList.remove('hidden');
-        document.getElementById('correctAnswerText').textContent = q.answerText;
-      } else {
-        box.classList.add('hidden');
-      }
-
+      updateCurrentGradeBox();
       document.getElementById('prevBtn').disabled = currentIdx === 0;
-      document.getElementById('nextBtn').textContent = currentIdx === TOTAL_Q - 1 ? '결과 보기 ✔' : '다음 문제 ▶';
+      document.getElementById('nextBtn').textContent = currentIdx === TOTAL_Q - 1 ? '자동 채점 및 완료 ✔' : '다음 문제 ▶';
       renderNav();
     }
 
@@ -791,10 +916,7 @@
 
     function finishQuiz() {
       clearInterval(timerHandle);
-      let score = 0;
-      for (let i = 0; i < TOTAL_Q; i++) {
-        if (answers[i]?.status === 'correct') score++;
-      }
+      const score = autoGradeAll();
       saveRank(currentUnit, score, timerSec);
       document.getElementById('finishStudentInfo').textContent = `${student.className} ${student.name} · ${UNITS.find(x => x.id === currentUnit).name}`;
       document.getElementById('finishScore').textContent = `${score} / ${TOTAL_Q}`;
@@ -936,24 +1058,24 @@
       };
       document.getElementById('toggleInputModeBtn').onclick = () => {
         inputMode = inputMode === 'pen' ? 'keyboard' : 'pen';
-        document.getElementById('toggleInputModeBtn').textContent = inputMode === 'pen' ? '✏️ 펜 필기' : '⌨️ 키보드';
+        document.getElementById('toggleInputModeBtn').textContent = inputMode === 'pen' ? '⌨️ 키보드 입력' : '✏️ 펜 필기';
         renderQuestion();
       };
       document.getElementById('gradeBtn').onclick = () => {
         if (!answers[currentIdx]) answers[currentIdx] = { drawings: {}, texts: {}, scratch: null, status: null, graded: false };
+        const res = evaluateQuestion(currentIdx);
         answers[currentIdx].graded = true;
-        renderQuestion();
-      };
-      document.getElementById('markCorrectBtn').onclick = () => {
-        answers[currentIdx].status = 'correct';
-        if (currentIdx < TOTAL_Q - 1) { currentIdx++; renderQuestion(); } else renderNav();
-      };
-      document.getElementById('markWrongBtn').onclick = () => {
-        answers[currentIdx].status = 'wrong';
-        if (currentIdx < TOTAL_Q - 1) { currentIdx++; renderQuestion(); } else renderNav();
+        if (res) answers[currentIdx].status = res;
+        updateCurrentGradeBox();
+        renderNav();
       };
       document.getElementById('clearAnsBtn').onclick = () => {
-        if (answers[currentIdx]) { answers[currentIdx].drawings = {}; answers[currentIdx].texts = {}; }
+        if (answers[currentIdx]) {
+          answers[currentIdx].drawings = {};
+          answers[currentIdx].texts = {};
+          answers[currentIdx].status = null;
+          answers[currentIdx].graded = false;
+        }
         renderQuestion();
       };
       document.getElementById('prevBtn').onclick = () => { if (currentIdx > 0) { currentIdx--; renderQuestion(); } };
